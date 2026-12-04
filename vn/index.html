@@ -70,17 +70,18 @@ ja:{title:"サンプル・資料請求フォーム",intro:"ご希望の素材と
 en:{title:"Sample and Information Request Form",intro:"Select the fabrics you are interested in and enter your details. Pressing Send will prepare an email.",h_fab:"Fabrics of interest (multiple choice)",h_type:"Sample type",t_hanger:"Hanger sample (swatch)",t_garment:"Garment-length fabric",h_you:"Your details",f_company:"Company name",f_name:"Contact person",f_title:"Job title",f_email:"Email address",f_tel:"Phone number",f_addr:"Shipping address for samples",f_note:"Questions or requests",send:"Send (prepare email)",e_fab:"Please select at least one fabric.",e_req:"Please fill in the required fields.",ok:"Your email app should open. If it does not, please contact us directly at:",subj:"Sample Request",l:["Company","Contact","Title","Email","Phone","Address","Fabrics","Sample type","Message"],ty:{hanger:"Hanger sample",garment:"Garment-length fabric"}},
 vi:{title:"Biểu mẫu yêu cầu mẫu và thông tin",intro:"Vui lòng chọn loại vải quan tâm và nhập thông tin. Khi bấm Gửi, một email sẽ được soạn sẵn.",h_fab:"Mã vải quan tâm (chọn nhiều)",h_type:"Loại mẫu",t_hanger:"Mẫu hanger (swatch)",t_garment:"Vải đủ may một sản phẩm mẫu",h_you:"Thông tin của quý khách",f_company:"Tên công ty",f_name:"Người liên hệ",f_title:"Chức danh",f_email:"Địa chỉ email",f_tel:"Số điện thoại",f_addr:"Địa chỉ nhận mẫu",f_note:"Câu hỏi hoặc yêu cầu",send:"Gửi (soạn email)",e_fab:"Vui lòng chọn ít nhất một mã vải.",e_req:"Vui lòng điền các mục bắt buộc.",ok:"Ứng dụng email sẽ mở ra. Nếu không, vui lòng liên hệ trực tiếp theo địa chỉ:",subj:"Yêu cầu mẫu vải",l:["Công ty","Người liên hệ","Chức danh","Email","Điện thoại","Địa chỉ","Mã vải","Loại mẫu","Nội dung"],ty:{hanger:"Mẫu hanger",garment:"Vải đủ may một sản phẩm"}}
 };
-var lang="ja";
+var lang=(function(){var q=new URLSearchParams(location.search).get("lang");return(q==="en"||q==="vi"||q==="ja")?q:"ja";})();
 function $(i){return document.getElementById(i)}
 function render(){
   var t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t[e.getAttribute("data-i")]});
   document.querySelectorAll(".lang button").forEach(function(b){b.className=b.dataset.l===lang?"on":""});
+  document.querySelectorAll("#fabs small").forEach(function(e){var w=e.getAttribute("data-w");e.textContent=lang==="ja"?w.replace(/(\d+cm)/,"$1巾"):w});
   $("msg").textContent="";
 }
 function build(){
   var h="";
-  FABS.forEach(function(f){h+='<label class="opt"><input type="checkbox" name="fab" value="'+f[0]+'"><span><b>'+f[0]+'</b> '+f[1]+'<small>'+f[2]+'</small></span></label>'});
+  FABS.forEach(function(f){h+='<label class="opt"><input type="checkbox" name="fab" value="'+f[0]+'"><span><b>'+f[0]+'</b> '+f[1]+'<small data-w="'+f[2]+'">'+(lang==="ja"?f[2].replace(/(\d+cm)/,"$1巾"):f[2])+'</small></span></label>'});
   $("fabs").innerHTML=h;
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){lang=b.dataset.l;render()}});
